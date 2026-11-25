@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Text.Json;
@@ -8,7 +8,7 @@ using System.Windows;
 using Microsoft.Win32;
 using WF = System.Windows.Forms;
 
-namespace TeclaMagica
+namespace KeyTune
 {
     public class KeyBind
     {
@@ -37,7 +37,7 @@ namespace TeclaMagica
     public partial class App : System.Windows.Application
     {
         public static Config Cfg = new Config();
-        static readonly string CfgPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TeclaMagica", "config.json");
+        static readonly string CfgPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KeyTune", "config.json");
         static readonly JsonSerializerOptions JsonOpt = new JsonSerializerOptions { IncludeFields = true, WriteIndented = true };
 
         Mutex mutex;
@@ -50,8 +50,8 @@ namespace TeclaMagica
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            mutex = new Mutex(true, "TeclaMagica_SingleInstance", out bool created);
-            showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "TeclaMagica_Show");
+            mutex = new Mutex(true, "KeyTune_SingleInstance", out bool created);
+            showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "KeyTune_Show");
             if (!created) { showEvent.Set(); Shutdown(); return; }
 
             Resources["Accent"] = new System.Windows.Media.SolidColorBrush(Native.AccentColor());
@@ -76,7 +76,7 @@ namespace TeclaMagica
                 win.Closed += (s, a) =>
                 {
                     win = null;
-                    if (!hintShown) { hintShown = true; tray.ShowBalloonTip(3000, "Tecla Mágica", "Continuo rodando aqui na bandeja 😉", WF.ToolTipIcon.None); }
+                    if (!hintShown) { hintShown = true; tray.ShowBalloonTip(3000, "KeyTune", "Continuo rodando aqui na bandeja 😉", WF.ToolTipIcon.None); }
                 };
             }
             win.Show();
@@ -89,7 +89,7 @@ namespace TeclaMagica
             tray = new WF.NotifyIcon
             {
                 Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath),
-                Text = "Tecla Mágica",
+                Text = "KeyTune",
                 Visible = true
             };
             tray.MouseClick += (s, e) => { if (e.Button == WF.MouseButtons.Left) ShowMain(); };
@@ -135,6 +135,17 @@ namespace TeclaMagica
 
         static void LoadCfg()
         {
+            // o app se chamava "Tecla Mágica": traz a config antiga (teclas, login do Spotify) na primeira vez
+            try
+            {
+                var oldPath = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(CfgPath)), "TeclaMagica", "config.json");
+                if (!File.Exists(CfgPath) && File.Exists(oldPath))
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(CfgPath));
+                    File.Copy(oldPath, CfgPath);
+                }
+            }
+            catch { }
             try { if (File.Exists(CfgPath)) Cfg = JsonSerializer.Deserialize<Config>(File.ReadAllText(CfgPath), JsonOpt) ?? new Config(); }
             catch { Cfg = new Config(); }
             Cfg.Bindings ??= new();
@@ -156,8 +167,9 @@ namespace TeclaMagica
             try
             {
                 using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
-                if (Cfg.Startup) key.SetValue("TeclaMagica", $"\"{Environment.ProcessPath}\" --tray");
-                else key.DeleteValue("TeclaMagica", false);
+                if (Cfg.Startup) key.SetValue("KeyTune", $"\"{Environment.ProcessPath}\" --tray");
+                else key.DeleteValue("KeyTune", false);
+                key.DeleteValue("TeclaMagica", false); // nome antigo
             }
             catch { }
         }

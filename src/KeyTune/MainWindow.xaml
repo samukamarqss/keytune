@@ -1,7 +1,7 @@
-﻿<Window x:Class="TeclaMagica.MainWindow"
+﻿<Window x:Class="KeyTune.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Tecla Mágica" Width="500" Height="680" MinWidth="400" MinHeight="360"
+        Title="KeyTune" Width="500" Height="680" MinWidth="400" MinHeight="360"
         WindowStartupLocation="CenterScreen" Background="Transparent" Foreground="White"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Icon="app.ico"
         UseLayoutRounding="True">
@@ -9,7 +9,7 @@
     <StackPanel Margin="24,12,24,24" MaxWidth="760">
 
       <!-- Título, igual às páginas de Configurações -->
-      <TextBlock Text="Tecla Mágica" FontSize="28" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+      <TextBlock Text="KeyTune" FontSize="28" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
       <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
         <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#6CCB5F" VerticalAlignment="Center" Margin="0,1,8,0"/>
         <TextBlock x:Name="StatusText" Foreground="{StaticResource Secondary}" FontSize="13" Text="Ativo"/>

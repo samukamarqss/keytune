@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -12,7 +12,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace TeclaMagica
+namespace KeyTune
 {
     // Integração com a API oficial do Spotify (controla a música em qualquer aparelho: celular, PC, etc.)
     // Login com PKCE: não precisa de senha nem "client secret", só o Client ID do app criado no painel do Spotify.
@@ -82,11 +82,11 @@ namespace TeclaMagica
                         var q = System.Web.HttpUtility.ParseQueryString(target.Contains('?') ? target[(target.IndexOf('?') + 1)..] : "");
                         if (q["state"] == state && !string.IsNullOrEmpty(q["code"])) { code = q["code"]; ok = true; }
                         else LastError = q["error"] == "access_denied" ? "Você cancelou o login." : "O Spotify recusou o login (" + q["error"] + ").";
-                        msg = ok ? "Pronto! Conta conectada. Pode fechar esta aba e voltar pro Tecla Mágica."
+                        msg = ok ? "Pronto! Conta conectada. Pode fechar esta aba e voltar pro KeyTune."
                                  : "Não deu certo: " + WebUtility.HtmlEncode(LastError);
                     }
                     else msg = "";
-                    string html = "<!doctype html><meta charset=utf-8><title>Tecla Mágica</title>"
+                    string html = "<!doctype html><meta charset=utf-8><title>KeyTune</title>"
                                 + "<body style=\"font-family:Segoe UI,sans-serif;background:#202020;color:#fff;display:grid;place-items:center;height:100vh;margin:0\">"
                                 + "<p style=\"font-size:18px\">" + msg + "</p>";
                     var body = Encoding.UTF8.GetBytes(html);

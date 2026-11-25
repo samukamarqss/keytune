@@ -13,7 +13,7 @@ $font = New-Object System.Drawing.Font 'Segoe Fluent Icons', 120, ([System.Drawi
 $sf = New-Object System.Drawing.StringFormat; $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
 $g.DrawString([string][char]0xEC4F, $font, [System.Drawing.Brushes]::White, (New-Object System.Drawing.RectangleF 0, 6, $s, $s), $sf)
 $ms = New-Object System.IO.MemoryStream; $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png); $png = $ms.ToArray()
-$out = New-Object System.IO.FileStream (Join-Path $PSScriptRoot '..\src\TeclaMagica\app.ico'), 'Create'
+$out = New-Object System.IO.FileStream (Join-Path $PSScriptRoot '..\src\KeyTune\app.ico'), 'Create'
 $w = New-Object System.IO.BinaryWriter $out
 $w.Write([UInt16]0); $w.Write([UInt16]1); $w.Write([UInt16]1)
 $w.Write([byte]0); $w.Write([byte]0); $w.Write([byte]0); $w.Write([byte]0)

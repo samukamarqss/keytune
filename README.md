@@ -1,8 +1,8 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="src/TeclaMagica/app.ico" width="96" alt="Ícone do Tecla Mágica">
+<img src="src/KeyTune/app.ico" width="96" alt="Ícone do KeyTune">
 
-# Tecla Mágica
+# KeyTune
 
 **Controle a música do PC e do Spotify com qualquer tecla do teclado.**
 
@@ -10,7 +10,7 @@ Aperta uma tecla, a música pausa. Aperta de novo, volta. Funciona com o Spotify
 
 <br>
 
-<a href="https://github.com/samukamarqss/tecla-magica/releases/latest/download/TeclaMagica.exe">
+<a href="https://github.com/samukamarqss/keytune/releases/latest/download/KeyTune.exe">
   <img src="https://img.shields.io/badge/Baixar%20para%20Windows-0067C0?style=for-the-badge&logo=windows11&logoColor=white" alt="Baixar para Windows" height="44">
 </a>
 
@@ -18,7 +18,7 @@ Aperta uma tecla, a música pausa. Aperta de novo, volta. Funciona com o Spotify
 
 <br><br>
 
-<img src="docs/screenshots/app.png" width="560" alt="Janela do Tecla Mágica">
+<img src="docs/screenshots/app.png" width="560" alt="Janela do KeyTune">
 
 </div>
 
@@ -37,8 +37,8 @@ Aperta uma tecla, a música pausa. Aperta de novo, volta. Funciona com o Spotify
 
 ## Como instalar
 
-1. Clique em **[Baixar para Windows](https://github.com/samukamarqss/tecla-magica/releases/latest/download/TeclaMagica.exe)**.
-2. Abra o `TeclaMagica.exe`. Não precisa instalar nada.
+1. Clique em **[Baixar para Windows](https://github.com/samukamarqss/keytune/releases/latest/download/KeyTune.exe)**.
+2. Abra o `KeyTune.exe`. Não precisa instalar nada.
 3. Na seção **Teclas**, clique na tecla da lista e aperte a que você quer usar. Pronto.
 
 > **O Windows avisou "O Windows protegeu o computador"?** Isso aparece com programas novos que ainda não têm assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**. O código está todo aqui no repositório, se quiser conferir.
@@ -49,24 +49,24 @@ Sem conectar, o app já controla qualquer áudio que esteja tocando no PC. Conec
 
 O Spotify pede que cada pessoa crie o próprio "app" de acesso. É grátis e leva uns 2 minutos:
 
-1. No Tecla Mágica, clique em **Abrir painel** e entre com sua conta do Spotify.
+1. No KeyTune, clique em **Abrir painel** e entre com sua conta do Spotify.
 2. Clique em **Create app** e dê qualquer nome.
 3. Em **Redirect URIs**, cole `http://127.0.0.1:8888/callback` (o app tem um botão **Copiar**).
 4. Marque **Web API** e salve.
-5. Copie o **Client ID**, cole no Tecla Mágica e clique em **Conectar**.
+5. Copie o **Client ID**, cole no KeyTune e clique em **Conectar**.
 
 ### Usar a On Repeat (ou outra playlist do Spotify) como padrão
 
 Playlists que o Spotify monta pra você não aparecem na lista. Use o link:
 
 1. No Spotify, abra a playlist e vá em **⋯ → Compartilhar → Copiar link da playlist**.
-2. No Tecla Mágica, clique em **Playlist padrão → Usar link copiado**.
+2. No KeyTune, clique em **Playlist padrão → Usar link copiado**.
 
 ## Privacidade
 
 - Nada sai do seu computador, a não ser as chamadas para a API oficial do Spotify, se você conectar.
 - O login usa o fluxo PKCE do Spotify: o app nunca vê sua senha.
-- As configurações ficam em `%AppData%\TeclaMagica\config.json`. Para desconectar, clique em **Desconectar** no app.
+- As configurações ficam em `%AppData%\KeyTune\config.json`. Para desconectar, clique em **Desconectar** no app.
 
 ## Dúvidas comuns
 
@@ -87,12 +87,12 @@ Clique com o botão direito no ícone da bandeja → **Sair**, desligue **Inicia
 Precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/samukamarqss/tecla-magica.git
-cd tecla-magica
+git clone https://github.com/samukamarqss/keytune.git
+cd keytune
 .\build.ps1
 ```
 
-O executável sai em `dist\TeclaMagica.exe`.
+O executável sai em `dist\KeyTune.exe`.
 
 ## Licença
 

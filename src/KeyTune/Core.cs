@@ -12,7 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Windows.Media.Control;
 
-namespace TeclaMagica
+namespace KeyTune
 {
     // ---------- Hook global de teclado ----------
     public static class Hook
