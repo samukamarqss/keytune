@@ -1,0 +1,166 @@
+﻿<Window x:Class="TeclaMagica.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tecla Mágica" Width="500" Height="680" MinWidth="400" MinHeight="360"
+        WindowStartupLocation="CenterScreen" Background="Transparent" Foreground="White"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Icon="app.ico"
+        UseLayoutRounding="True">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="24,12,24,24" MaxWidth="760">
+
+      <!-- Título, igual às páginas de Configurações -->
+      <TextBlock Text="Tecla Mágica" FontSize="28" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"/>
+      <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#6CCB5F" VerticalAlignment="Center" Margin="0,1,8,0"/>
+        <TextBlock x:Name="StatusText" Foreground="{StaticResource Secondary}" FontSize="13" Text="Ativo"/>
+      </StackPanel>
+
+      <!-- Tocando agora -->
+      <TextBlock Style="{StaticResource Section}" Text="Tocando agora"/>
+      <Border Style="{StaticResource Card}" Padding="16,14">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Grid Width="56" Height="56">
+              <Border CornerRadius="4" Background="#14FFFFFF">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE8D6;" FontSize="22" Foreground="{StaticResource Secondary}"/>
+              </Border>
+              <Border x:Name="ArtBorder" CornerRadius="4"/>
+            </Grid>
+            <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+              <TextBlock x:Name="SongTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="Nada tocando"/>
+              <TextBlock x:Name="SongArtist" Foreground="{StaticResource Secondary}" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+              <TextBlock x:Name="SongApp" Foreground="{StaticResource Secondary}" FontSize="12" Margin="0,3,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+              <Button Style="{StaticResource Media}" Click="Prev_Click" ToolTip="Anterior" AutomationProperties.Name="Anterior">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE892;" FontSize="14"/>
+              </Button>
+              <Button Style="{StaticResource MediaAccent}" Click="Play_Click" ToolTip="Tocar/Pausar" AutomationProperties.Name="Tocar ou pausar">
+                <TextBlock x:Name="PlayGlyph" Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="15"/>
+              </Button>
+              <Button Style="{StaticResource Media}" Click="Next_Click" ToolTip="Próxima" AutomationProperties.Name="Próxima">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE893;" FontSize="14"/>
+              </Button>
+            </StackPanel>
+          </Grid>
+          <Grid x:Name="ProgressRow" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="PosText" FontSize="12" Foreground="{StaticResource Secondary}" Text="0:00" MinWidth="34"/>
+            <Grid x:Name="Track" Grid.Column="1" Height="4" VerticalAlignment="Center" Margin="8,0">
+              <Border CornerRadius="2" Background="#33FFFFFF"/>
+              <Border x:Name="TrackFill" CornerRadius="2" HorizontalAlignment="Left" Width="0" Background="{DynamicResource Accent}"/>
+            </Grid>
+            <TextBlock x:Name="DurText" Grid.Column="2" FontSize="12" Foreground="{StaticResource Secondary}" Text="0:00" MinWidth="34" TextAlignment="Right"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Atalho -->
+      <TextBlock Style="{StaticResource Section}" Text="Teclas"/>
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <StackPanel x:Name="BindList"/>
+          <Border Style="{StaticResource Divider}"/>
+          <Grid Margin="16,12">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="BindHint" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,12,0"
+                       Text="Clique na tecla pra trocar. Cada tecla faz uma ação."/>
+            <Button x:Name="AddBtn" Grid.Column="1" Click="Add_Click">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" FontSize="12" Margin="0,0,8,0"/>
+                <TextBlock Text="Adicionar tecla"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Spotify -->
+      <TextBlock Style="{StaticResource Section}" Text="Spotify"/>
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <Grid Margin="16,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource RowIcon}" Text="&#xE8EA;"/>
+            <StackPanel Grid.Column="1" Margin="0,0,12,0">
+              <TextBlock x:Name="SpTitle" Text="Conta do Spotify"/>
+              <TextBlock x:Name="SpStatus" Style="{StaticResource Sub}" Text="Controla a música em qualquer aparelho, até no celular"/>
+            </StackPanel>
+            <Button x:Name="SpBtn" Grid.Column="2" Content="Conectar" Click="SpBtn_Click" VerticalAlignment="Center" MinWidth="104"/>
+          </Grid>
+          <StackPanel x:Name="SpPlaylistRow">
+            <Border Style="{StaticResource Divider}"/>
+            <Grid Margin="16,14">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Style="{StaticResource RowIcon}" Text="&#xE90B;"/>
+              <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                <TextBlock Text="Playlist padrão"/>
+                <TextBlock x:Name="SpPlaylistHint" Style="{StaticResource Sub}" Text="Começa a tocar quando nada estiver tocando e você apertar Tocar/Pausar"/>
+              </StackPanel>
+              <Button x:Name="SpPlaylistBtn" Grid.Column="2" Click="Playlist_Click" VerticalAlignment="Center" MaxWidth="200">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock x:Name="SpPlaylistText" Text="Escolher" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Column="1" Style="{StaticResource Glyph}" Text="&#xE70D;" FontSize="10" Margin="10,0,0,0"/>
+                </Grid>
+              </Button>
+            </Grid>
+          </StackPanel>
+          <StackPanel x:Name="SpSetup">
+            <Border Style="{StaticResource Divider}"/>
+            <StackPanel Margin="52,14,16,16">
+              <TextBlock Text="Configuração (só uma vez)" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0" FontSize="13">
+                <Run Text="1. Abra o painel do Spotify e clique em"/> <Run Text="Create app" FontWeight="SemiBold" Foreground="White"/><Run Text="."/>
+                <LineBreak/><Run Text="2. Dê qualquer nome. Em"/> <Run Text="Redirect URIs" FontWeight="SemiBold" Foreground="White"/> <Run Text="cole o endereço abaixo e marque"/> <Run Text="Web API" FontWeight="SemiBold" Foreground="White"/><Run Text="."/>
+                <LineBreak/><Run Text="3. Salve, copie o"/> <Run Text="Client ID" FontWeight="SemiBold" Foreground="White"/> <Run Text="e cole aqui embaixo."/>
+              </TextBlock>
+              <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="SpRedirect" IsReadOnly="True" Text="http://127.0.0.1:8888/callback"/>
+                <Button Grid.Column="1" Margin="8,0,0,0" Content="Copiar" Click="CopyRedirect_Click"/>
+              </Grid>
+              <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="SpClientId" AutomationProperties.Name="Client ID"/>
+                <Button Grid.Column="1" Margin="8,0,0,0" Content="Abrir painel" Click="OpenDashboard_Click"/>
+              </Grid>
+              <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0" Text="Cole o Client ID na caixa acima e clique em Conectar. Precisa de Spotify Premium."/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Opções -->
+      <TextBlock Style="{StaticResource Section}" Text="Opções"/>
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <Grid Margin="16,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource RowIcon}" Text="&#xE8AC;"/>
+            <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="Não digitar o caractere"/><TextBlock Style="{StaticResource Sub}" Text="A tecla só controla o áudio"/></StackPanel>
+            <CheckBox x:Name="OptSuppress" Grid.Column="2" Style="{StaticResource Toggle}" Click="Opt_Click"/>
+          </Grid>
+          <Border Style="{StaticResource Divider}"/>
+          <Grid Margin="16,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource RowIcon}" Text="&#xE7F4;"/>
+            <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="Aviso na tela"/><TextBlock Style="{StaticResource Sub}" Text="Mostra a música ao apertar a tecla"/></StackPanel>
+            <CheckBox x:Name="OptOsd" Grid.Column="2" Style="{StaticResource Toggle}" Click="Opt_Click"/>
+          </Grid>
+          <Border Style="{StaticResource Divider}"/>
+          <Grid Margin="16,14">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Style="{StaticResource RowIcon}" Text="&#xE7E8;"/>
+            <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="Iniciar com o Windows"/><TextBlock Style="{StaticResource Sub}" Text="Abre na bandeja quando o PC liga"/></StackPanel>
+            <CheckBox x:Name="OptStartup" Grid.Column="2" Style="{StaticResource Toggle}" Click="Opt_Click"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Style="{StaticResource Sub}" Margin="1,16,0,0"
+                 Text="Fechar a janela mantém o app rodando na bandeja. Shift + qualquer tecla configurada abre esta janela."/>
+    </StackPanel>
+  </ScrollViewer>
+</Window>

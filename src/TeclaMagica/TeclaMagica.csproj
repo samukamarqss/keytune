@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>TeclaMagica</AssemblyName>
+    <RootNamespace>TeclaMagica</RootNamespace>
+    <Product>Tecla Mágica</Product>
+    <Description>Controle a música do PC e do Spotify com qualquer tecla do teclado.</Description>
+    <Authors>Samuel Marques</Authors>
+    <Copyright>© 2026 Samuel Marques</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+</Project>
