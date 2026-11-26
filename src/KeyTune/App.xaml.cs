@@ -147,7 +147,12 @@ namespace KeyTune
             }
             catch { }
             try { if (File.Exists(CfgPath)) Cfg = JsonSerializer.Deserialize<Config>(File.ReadAllText(CfgPath), JsonOpt) ?? new Config(); }
-            catch { Cfg = new Config(); }
+            catch
+            {
+                // config estragada: usa a cópia de segurança
+                try { Cfg = JsonSerializer.Deserialize<Config>(File.ReadAllText(CfgPath + ".bak"), JsonOpt) ?? new Config(); }
+                catch { Cfg = new Config(); }
+            }
             Cfg.Bindings ??= new();
             if (Cfg.Bindings.Count == 0) { Cfg.Bindings.Add(new KeyBind { Vk = Cfg.Vk, Action = Cfg.Action }); SaveCfg(); }
         }
@@ -157,7 +162,11 @@ namespace KeyTune
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(CfgPath));
-                File.WriteAllText(CfgPath, JsonSerializer.Serialize(Cfg, JsonOpt));
+                // grava num arquivo temporário e troca de uma vez: desligar o PC no meio não corrompe a config
+                var tmp = CfgPath + ".tmp";
+                File.WriteAllText(tmp, JsonSerializer.Serialize(Cfg, JsonOpt));
+                if (File.Exists(CfgPath)) File.Replace(tmp, CfgPath, CfgPath + ".bak");
+                else File.Move(tmp, CfgPath);
             }
             catch { }
         }

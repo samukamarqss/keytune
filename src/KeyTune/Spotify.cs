@@ -138,20 +138,42 @@ namespace KeyTune
             return true;
         }
 
+        // Uma renovação por vez: o Spotify troca o refresh token a cada uso, então dois pedidos
+        // ao mesmo tempo fariam o segundo usar uma chave já trocada (e parecer que o login expirou).
+        static readonly SemaphoreSlim refreshLock = new SemaphoreSlim(1, 1);
+        static int badGrants;
+
         static async Task<string> Token()
         {
             if (access != null && DateTime.Now < accessExp) return access;
             if (!Connected) return null;
+            await refreshLock.WaitAsync();
             try
             {
+                if (access != null && DateTime.Now < accessExp) return access; // outro pedido já renovou
+                string used = App.Cfg.SpRefresh;
                 var res = await http.PostAsync("https://accounts.spotify.com/api/token", new FormUrlEncodedContent(new Dictionary<string, string>
                 {
-                    ["grant_type"] = "refresh_token", ["refresh_token"] = App.Cfg.SpRefresh, ["client_id"] = App.Cfg.SpClientId
+                    ["grant_type"] = "refresh_token", ["refresh_token"] = used, ["client_id"] = App.Cfg.SpClientId
                 }));
-                if ((int)res.StatusCode == 400) { Logout(); LastError = "A conexão com o Spotify expirou. Conecte de novo."; return null; }
+                if ((int)res.StatusCode == 400)
+                {
+                    var body = await res.Content.ReadAsStringAsync();
+                    // Só desconecta se o Spotify recusar a MESMA chave várias vezes (acesso revogado de verdade).
+                    // Qualquer outra falha (sem internet no boot, instabilidade) só tenta de novo depois.
+                    if (body.Contains("invalid_grant") && used == App.Cfg.SpRefresh && ++badGrants >= 3)
+                    {
+                        Logout();
+                        LastError = "O Spotify cancelou o acesso. Conecte de novo.";
+                    }
+                    return null;
+                }
+                if (!res.IsSuccessStatusCode) return null;
+                badGrants = 0;
                 return await ReadToken(res) ? access : null;
             }
-            catch { return null; }
+            catch { return null; } // sem internet (ex.: logo depois de ligar o PC): tenta no próximo ciclo
+            finally { refreshLock.Release(); }
         }
 
         static async Task<HttpResponseMessage> Api(HttpMethod m, string path, string json = null)

@@ -13,7 +13,7 @@
     <Description>Controle a música do PC e do Spotify com qualquer tecla do teclado.</Description>
     <Authors>Samuel Marques</Authors>
     <Copyright>© 2026 Samuel Marques</Copyright>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="app.ico" />
